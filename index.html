@@ -15,7 +15,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:'Source Sans 3',sans-serif;
+  body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23D6284C' stroke-opacity='0.05' stroke-width='2'%3E%3Cellipse cx='31' cy='26' rx='4' ry='10'/%3E%3Cellipse cx='45' cy='26' rx='4' ry='10'/%3E%3Crect x='20' y='30' width='36' height='42' rx='16'/%3E%3Ccircle cx='32' cy='47' r='1.6'/%3E%3Ccircle cx='44' cy='47' r='1.6'/%3E%3Cpath d='M30 58 l3 4 3-4 3-4 3 4 3-4 3 4'/%3E%3Cpath d='M112 122 c-8-8-14-13-14-19 a6 6 0 0 1 14-2 a6 6 0 0 1 14 2 c0 6-6 11-14 19z'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font-family:'Source Sans 3',sans-serif;
        font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
   .wrap{max-width:760px;margin:0 auto;padding:0 20px}
   section{scroll-margin-top:84px}
@@ -140,8 +140,6 @@
   .refs li{margin-bottom:10px;line-height:1.55}
   .refs a{color:var(--accent);text-decoration:none}
   .refs a:hover{text-decoration:underline}
-  .bg-art{position:fixed;inset:0;pointer-events:none;z-index:0;
-      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 540'%3E%3Cg fill='none' stroke='%23D6284C' stroke-opacity='0.13' stroke-width='5' stroke-linecap='round'%3E%3Cellipse cx='140' cy='80' rx='26' ry='66' transform='rotate(-8 140 80)'/%3E%3Cellipse cx='260' cy='80' rx='26' ry='66' transform='rotate(8 260 80)'/%3E%3Crect x='85' y='120' width='230' height='280' rx='110'/%3E%3Ccircle cx='150' cy='230' r='13'/%3E%3Ccircle cx='250' cy='230' r='13'/%3E%3Ccircle cx='200' cy='258' r='5'/%3E%3Cpath d='M132 292 l13 18 13-18 13 18 13-18 13 18 13-18 13 18 13-18 13 18'/%3E%3Cpath d='M85 300 q-35 10 -30 55'/%3E%3Cpath d='M315 300 q35 10 30 55'/%3E%3Cellipse cx='148' cy='425' rx='32' ry='15'/%3E%3Cellipse cx='252' cy='425' rx='32' ry='15'/%3E%3C/g%3E%3C/svg%3E") no-repeat right -6vmin bottom -10vmin / 80vmin auto}
   .imgrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 8px}
   .imgrow figure{margin:0}
   .imgrow img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
@@ -152,14 +150,12 @@
     .nav-inner{gap:8px}
     .nav-links{margin-left:0}
     .imgrow{grid-template-columns:1fr}
-    .bg-art{background-size:95vmin;background-position:right -25vmin bottom -5vmin}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="bg-art" aria-hidden="true"></div>
 <div id="progress" aria-hidden="true"></div>
 <nav>
   <div class="nav-inner">
@@ -278,17 +274,10 @@
     <cite>— Samantha Connell, The Toy Insider, <a href="https://www.foxbusiness.com/lifestyle/labubu-dolls-become-2025s-hottest-toy-craze-among-kids-adult-collectors" target="_blank" rel="noopener">interviewed by Fox Business</a>, August 2025</cite>
   </blockquote>
 
-  <div class="imgrow">
-    <figure>
-      <img src="hero_nyc_store.jpg" alt="The entrance of a Pop Mart store in New York City">
-      <figcaption>New York City. Image: Thelabubucollector, <a href="https://commons.wikimedia.org/wiki/File:Labubu_Pop_Mart_store_in_New_York_City.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0</figcaption>
-    </figure>
-    <figure>
-      <img src="sydney_store.jpg" alt="A Pop Mart store at Sydney Domestic Airport">
-      <figcaption>Sydney Domestic Airport, 2026. Image: Bahnfrend, <a href="https://commons.wikimedia.org/wiki/File:Pop_Mart_Sydney_Domestic_Airport_Store,_2026_(01).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0</figcaption>
-    </figure>
-  </div>
-  <p class="chart-credit" style="margin-bottom:20px">From New York to Sydney: Pop Mart stores are now a global sight.</p>
+  <figure>
+    <img src="sydney_store.jpg" alt="A Pop Mart store at Sydney Domestic Airport">
+    <figcaption>Global infrastructure of a craze: Pop Mart's store at Sydney Domestic Airport, 2026. Image: Bahnfrend, <a href="https://commons.wikimedia.org/wiki/File:Pop_Mart_Sydney_Domestic_Airport_Store,_2026_(01).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0</figcaption>
+  </figure>
 
   <p>Not everyone was charmed. Critics compared blind boxes to <strong>gambling</strong>, because they encourage repeated purchases in the hope of a rare prize, and children are among the buyers. The craze also created a shadow economy of counterfeits, known online as "Lafufus" (one is pictured below). In the UK alone, border officials seized 259,000 fake toys in 2025, and around 90% of them were counterfeit Labubus, according to <a href="https://www.thetimes.com/static/labubu-pop-mart-google-trends-2/" target="_blank" rel="noopener">The Times</a>.</p>
 
@@ -333,17 +322,10 @@
 <section id="next">
   <h2><span class="act">Epilogue</span>What Next</h2>
   <p>Pop Mart is now trying to turn a viral moment into a lasting business. A Labubu movie is planned with Sony Pictures, and the company is pushing newer characters to reduce its dependence on a single monster. Whether Labubu becomes a lasting icon like Hello Kitty, or a cautionary tale like many toy fads before it, is still an open question.</p>
-  <div class="imgrow">
-    <figure>
-      <img src="molly_zhengzhou.jpg" alt="A large statue of Molly, another Pop Mart character, outside a store in Zhengzhou">
-      <figcaption>Molly, Pop Mart's original star character, in Zhengzhou. Image: Gary Todd, <a href="https://commons.wikimedia.org/wiki/File:Large-scale_Molly_character_statue_at_Pop_Mart_Campus_Store_entrance_with_dimensional_POP_MART_signage,_Zhengzhou,_Henan,_China.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, public domain</figcaption>
-    </figure>
-    <figure>
-      <img src="zhenjiang_store.jpg" alt="A statue of ZSIGA, a newer Pop Mart character, outside a store in Zhenjiang">
-      <figcaption>ZSIGA, one of the newer characters, in Zhenjiang. Image: Zhou Guanhuai, <a href="https://commons.wikimedia.org/wiki/File:Pop_Mart_Store.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC0</figcaption>
-    </figure>
-  </div>
-  <p class="chart-credit" style="margin-bottom:20px">The next monsters? Pop Mart's other characters already have statues of their own.</p>
+  <figure>
+    <img src="molly_zhengzhou.jpg" alt="A large statue of Molly, another Pop Mart character, outside a store in Zhengzhou">
+    <figcaption>The next monster? Molly, Pop Mart's original star character, already has statues of her own, like this one in Zhengzhou. Image: Gary Todd, <a href="https://commons.wikimedia.org/wiki/File:Large-scale_Molly_character_statue_at_Pop_Mart_Campus_Store_entrance_with_dimensional_POP_MART_signage,_Zhengzhou,_Henan,_China.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, public domain</figcaption>
+  </figure>
 
   <p>The doll that sold for $170,000 may keep its place in the record books. But the real story of Labubu is not about one expensive toy. It is about how chance, scarcity and social media can turn an unknown character into a global obsession, and how quickly the world can move on.</p>
   <p class="hook">The question is not whether Labubu will fade. It is which toy will be next.</p>
@@ -371,7 +353,7 @@
     <li>Yahoo Finance. (2026). <i>Pop Mart (9992.HK) historical prices, monthly close.</i> <a href="https://finance.yahoo.com/quote/9992.HK/history/" target="_blank" rel="noopener">Link</a></li>
     <li>Fox Business. (2025, August). <i>Labubu dolls become 2025's hottest toy craze among kids, adult collectors.</i> <a href="https://www.foxbusiness.com/lifestyle/labubu-dolls-become-2025s-hottest-toy-craze-among-kids-adult-collectors" target="_blank" rel="noopener">Link</a></li>
     <li>The Times. (2025, November 6). <i>Labubu dominated 2025 – but can Pop Mart deliver another monster move?</i> <a href="https://www.thetimes.com/static/labubu-pop-mart-google-trends-2/" target="_blank" rel="noopener">Link</a></li>
-    <li>Photographs via Wikimedia Commons: N509FZ and Bahnfrend (CC BY-SA 4.0); China News Service, Thelabubucollector and BankSforLifez (CC BY 4.0); Zhou Guanhuai (CC0); Gary Todd (public domain). Full credits in the image captions.</li>
+    <li>Photographs via Wikimedia Commons: N509FZ and Bahnfrend (CC BY-SA 4.0); China News Service and BankSforLifez (CC BY 4.0); Gary Todd (public domain). Full credits in the image captions.</li>
   </ul>
 </section>
 
@@ -379,7 +361,7 @@
 
 <footer>
   <p>This interactive news story was created as an assignment for "Creative and Interactive Media", School of Information and Communication Studies, University College Dublin. Publication date: December 2026.</p>
-  <p>All charts are original, built with ECharts from the datasets credited above. All photographs are used under CC BY 4.0, CC BY-SA 4.0, CC0 or public-domain terms, with author credits in the captions. The background line drawing is original artwork by the author.</p>
+  <p>All charts are original, built with ECharts from the datasets credited above. All photographs are used under CC BY 4.0, CC BY-SA 4.0 or public-domain terms, with author credits in the captions. The background pattern is original artwork by the author.</p>
 </footer>
 
 </div>
