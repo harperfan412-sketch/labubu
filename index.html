@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Little Monster That Ate the World — Labubu and the Business of Blind Boxes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#FCFCFA; --ink:#211D1D; --muted:#6B6660; --accent:#D6284C;
+    --accent-soft:#FBE9EE; --line:#E7E3DE; --card:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Source Sans 3',sans-serif;
+       font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  section{scroll-margin-top:84px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(252,252,250,.96);
+      border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  .nav-inner{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;
+      align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{font-family:'Fraunces',serif;font-weight:800;font-size:15px;letter-spacing:.04em;
+      text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;
+      padding:6px 10px;border-radius:6px;transition:background .15s,color .15s}
+  .nav-links a:hover,.nav-links a:focus-visible{background:var(--accent-soft);color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* hero */
+  header.hero{padding:56px 0 24px}
+  .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;
+      color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+  h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(30px,5.2vw,48px);
+      line-height:1.12;letter-spacing:-.01em;margin-bottom:20px}
+  .standfirst{font-size:20px;line-height:1.55;color:#3D3835;max-width:40em;margin-bottom:22px}
+  .byline{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.05em;
+      text-transform:uppercase;margin-bottom:28px}
+  figure{margin:0 0 8px}
+  figure img{width:100%;height:auto;display:block;border-radius:10px}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+  h2{font-family:'Fraunces',serif;font-weight:800;font-size:27px;line-height:1.25;
+      margin:44px 0 16px;padding-top:8px}
+  h2 .act{display:block;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:700;
+      letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+  p{margin-bottom:16px;max-width:68ch}
+  strong{font-weight:700}
+
+  /* pull quote */
+  blockquote{border-left:3px solid var(--accent);margin:26px 0;padding:4px 0 4px 22px}
+  blockquote p{font-family:'Fraunces',serif;font-size:21px;line-height:1.5;font-weight:600;
+      margin-bottom:10px}
+  blockquote cite{font-style:normal;font-size:13.5px;color:var(--muted)}
+
+  /* charts */
+  .chart-card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+      padding:22px 18px 14px;margin:26px 0}
+  .chart-card h3{font-family:'Fraunces',serif;font-size:20px;font-weight:800;line-height:1.3;
+      margin:0 4px 4px}
+  .chart-sub{font-size:13.5px;color:var(--muted);margin:0 4px 10px}
+  .chart{width:100%;height:340px}
+  .chart-credit{font-size:12px;color:var(--muted);margin:10px 4px 0;line-height:1.5}
+  .hint{font-size:12px;color:var(--accent);font-weight:600;margin:0 4px}
+
+  /* go deeper */
+  .deeper{background:var(--card);border:1px solid var(--line);border-radius:12px;
+      padding:26px;margin:30px 0}
+  .deeper h2{margin:0 0 14px;padding:0;font-size:22px}
+  .deeper ul{list-style:none}
+  .deeper li{padding:10px 0;border-bottom:1px solid var(--line)}
+  .deeper li:last-child{border-bottom:none}
+  .deeper a{color:var(--accent);font-weight:600;text-decoration:none}
+  .deeper a:hover{text-decoration:underline}
+  .deeper .src{color:var(--muted);font-weight:400;font-size:14px}
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 46px;
+      font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* scroll progress */
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);
+      width:0;z-index:20;transition:width .1s linear}
+
+  /* blind box simulator */
+  .sim{background:var(--card);border:1px solid var(--line);border-radius:12px;
+      padding:26px 20px;margin:26px 0;text-align:center}
+  .sim h3{font-family:'Fraunces',serif;font-size:20px;font-weight:800;margin-bottom:6px}
+  .sim .sim-sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .boxes{display:flex;gap:16px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+  .bbox{background:var(--accent-soft);border:2px dashed var(--accent);border-radius:12px;
+      width:110px;height:130px;cursor:pointer;display:flex;align-items:center;
+      justify-content:center;transition:transform .15s,background .15s;padding:6px}
+  .bbox:hover,.bbox:focus-visible{transform:translateY(-4px);background:#F6D3DD}
+  .bbox:disabled{cursor:default;border-style:solid}
+  .bbox svg{width:84px;height:104px}
+  .sim-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:8px;
+      padding:8px 16px;font-size:14px;font-weight:600}
+  .stat span{color:var(--accent)}
+  .sim-msg{font-size:15px;min-height:26px;font-weight:600;margin-bottom:12px}
+  .sim-reset{background:none;border:1px solid var(--line);border-radius:8px;
+      padding:8px 18px;font-family:inherit;font-size:14px;font-weight:600;
+      color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s}
+  .sim-reset:hover,.sim-reset:focus-visible{color:var(--accent);border-color:var(--accent)}
+  .sim-credit{font-size:12px;color:var(--muted);margin-top:14px}
+  @media (max-width:600px){
+    body{font-size:16px}
+    .standfirst{font-size:18px}
+    .chart{height:300px}
+    .nav-inner{gap:8px}
+    .nav-links{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">THE LABUBU <span>ECONOMY</span></a>
+    <div class="nav-links">
+      <a href="#rise">The Rise</a>
+      <a href="#machine">The Machine</a>
+      <a href="#hangover">The Hangover</a>
+      <a href="#next">What Next</a>
+      <a href="#deeper">Go Deeper</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+<header class="hero">
+  <span class="kicker">Interactive Data Report</span>
+  <h1>The Little Monster That Ate the World: Labubu and the Business of Blind Boxes</h1>
+  <p class="standfirst">How a toothy plush toy from China became a global obsession, made its creator richer than Barbie's parent company, and then showed how fast internet hype can fade.</p>
+  <p class="byline">An interactive data journalism report · December 2026</p>
+  <figure>
+    <img src="beijing_popup.png" alt="A crowded Labubu Market pop-up store inside a Beijing shopping mall, June 2025">
+    <figcaption>A "Labubu Market" pop-up store draws crowds at a Beijing shopping mall, June 2025. Image: China News Service (中国新闻社), <a href="https://commons.wikimedia.org/wiki/File:Labubu_pop-up_store_at_Beijing-20250617.png" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0</figcaption>
+  </figure>
+</header>
+
+<main>
+
+<section id="opening">
+  <p>In June 2025, someone in Beijing paid around <strong>$170,000</strong> for a human-sized plush doll with nine sharp teeth. It was not a rare antique. It was a Labubu, a toy that normally sells for about $25 in a small sealed box. For a few surreal months in 2025, this little monster was everywhere: on Rihanna's handbag, in TikTok unboxing videos, and in queues outside toy shops from Bangkok to Dublin.</p>
+  <p>But Labubu is more than a cute trend. Behind the queues is a carefully designed business machine built on chance, scarcity and social media. And behind the machine is a warning about how quickly such machines can stop.</p>
+</section>
+
+<section id="rise">
+  <h2><span class="act">Act 1</span>The Rise</h2>
+  <p>Labubu was created in 2015 by Hong Kong artist Kasing Lung as part of his storybook series "The Monsters". In 2019, Chinese toy company Pop Mart started selling the character in <strong>"blind boxes"</strong>: you pay first, and only discover which design you got when you open the box. Each series also contains a rare "secret" figure, with odds as low as 1 in 72.</p>
+  <p>For years, Labubu was a niche collector's item. Then, in late 2024, celebrities including Lisa from BLACKPINK, Dua Lipa and Rihanna were photographed with the dolls on their designer bags. The craze went global, and Pop Mart's business exploded.</p>
+
+  <div class="chart-card">
+    <h3>Pop Mart's revenue went almost vertical</h3>
+    <p class="chart-sub">Annual revenue, billion yuan, 2022–2025</p>
+    <div id="chart1" class="chart" role="img" aria-label="Column chart of Pop Mart annual revenue rising from 4.62 billion yuan in 2022 to 37.1 billion yuan in 2025"></div>
+    <p class="hint">Hover over the columns to see the figures.</p>
+    <p class="chart-credit">Data: Pop Mart annual reports 2022–2025 (HKEX: 9992). Chart by the author, built with ECharts.</p>
+  </div>
+
+  <p>The numbers are hard to believe. In 2023, Pop Mart's annual revenue was 6.3 billion yuan. In 2024 it more than doubled to 13 billion. In 2025 it reached <strong>37.1 billion yuan</strong>, a jump of 185% in a single year. Net profit climbed 309% to 12.8 billion yuan. At the peak of the hype, the company was worth more than Mattel, the maker of Barbie, and Sanrio, the owner of Hello Kitty. A single product family, "The Monsters", generated over a third of this revenue.</p>
+
+  <figure>
+    <img src="hero_nyc_store.jpg" alt="The entrance of a Pop Mart store in New York City">
+    <figcaption>A Pop Mart store in New York City. Image: Thelabubucollector, <a href="https://commons.wikimedia.org/wiki/File:Labubu_Pop_Mart_store_in_New_York_City.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0</figcaption>
+  </figure>
+
+  <blockquote>
+    <p>"People use them as fashion accessories, as collectibles, and they trade them with their friends. They use it as a way to bond to their community and find connection in the thrill of not knowing what everyone is going to get."</p>
+    <cite>— Samantha Connell, The Toy Insider, <a href="https://www.foxbusiness.com/lifestyle/labubu-dolls-become-2025s-hottest-toy-craze-among-kids-adult-collectors" target="_blank" rel="noopener">interviewed by Fox Business</a>, August 2025</cite>
+  </blockquote>
+
+  <p>For fans, the appeal is emotional as much as financial. Unboxing videos turned this private thrill into public entertainment, with some collectors dedicating entire social media channels to the hunt.</p>
+</section>
+
+<section id="machine">
+  <h2><span class="act">Act 2</span>The Machine</h2>
+  <p>What changed in 2025 was where the money came from. In the first half of the year, Pop Mart's revenue in the Americas grew by <strong>more than 1,100%</strong> compared with the same period a year earlier. Europe grew by over 700%. International sales reached nearly 40% of the company's total, up from around 30% a year earlier. A toy that most Western consumers had never heard of in 2023 became a global product almost overnight, powered by celebrity photos and algorithm-driven social feeds rather than traditional advertising.</p>
+
+  <div class="chart-card">
+    <h3>The Americas grew by over 1,100% in one year</h3>
+    <p class="chart-sub">Revenue by region, first half of 2025 (billion yuan), with year-on-year growth</p>
+    <div id="chart2" class="chart" role="img" aria-label="Bar chart of Pop Mart revenue by region in the first half of 2025, showing 8.28 billion yuan in China, 2.85 in Asia-Pacific, 2.26 in the Americas and 0.48 in Europe"></div>
+    <p class="hint">Hover over the bars to see each region's growth rate.</p>
+    <p class="chart-credit">Data: Pop Mart 2025 interim report (HKEX: 9992), reported by the Financial Times. Chart by the author.</p>
+  </div>
+
+
+  <div class="sim" id="simulator">
+    <h3>Try it yourself: open a blind box</h3>
+    <p class="sim-sub">Each box costs $25. One design in 72 is the rare "secret" figure. Pick a box and see how luck treats you.</p>
+    <div class="boxes" role="group" aria-label="Three blind boxes to choose from">
+      <button class="bbox" type="button" aria-label="Open blind box 1"><svg viewBox="0 0 84 104" aria-hidden="true"><rect x="6" y="6" width="72" height="92" rx="8" fill="#fff" stroke="#D6284C" stroke-width="2.5"/><text x="42" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#D6284C" font-family="Georgia,serif">?</text><text x="42" y="66" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">THE MONSTERS</text><text x="42" y="80" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">BLIND BOX</text></svg></button>
+      <button class="bbox" type="button" aria-label="Open blind box 2"><svg viewBox="0 0 84 104" aria-hidden="true"><rect x="6" y="6" width="72" height="92" rx="8" fill="#fff" stroke="#D6284C" stroke-width="2.5"/><text x="42" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#D6284C" font-family="Georgia,serif">?</text><text x="42" y="66" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">THE MONSTERS</text><text x="42" y="80" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">BLIND BOX</text></svg></button>
+      <button class="bbox" type="button" aria-label="Open blind box 3"><svg viewBox="0 0 84 104" aria-hidden="true"><rect x="6" y="6" width="72" height="92" rx="8" fill="#fff" stroke="#D6284C" stroke-width="2.5"/><text x="42" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#D6284C" font-family="Georgia,serif">?</text><text x="42" y="66" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">THE MONSTERS</text><text x="42" y="80" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">BLIND BOX</text></svg></button>
+    </div>
+    <div class="sim-stats">
+      <div class="stat">Boxes opened: <span id="stat-opened">0</span></div>
+      <div class="stat">Money spent: <span id="stat-spent">$0</span></div>
+      <div class="stat">Secrets found: <span id="stat-secrets">0</span></div>
+    </div>
+    <p class="sim-msg" id="sim-msg" aria-live="polite"></p>
+    <button class="sim-reset" id="sim-reset" type="button">Start over</button>
+    <p class="sim-credit">Interactive simulation with the real 1-in-72 secret odds. Illustrations by the author.</p>
+  </div>
+
+  <figure>
+    <img src="vending_cerritos.jpg" alt="A yellow Pop Mart Robo Shop vending machine in Cerritos, California">
+    <figcaption>The craze's infrastructure: a Pop Mart "Robo Shop" vending machine in Cerritos, California. Image: Thelabubucollector, <a href="https://commons.wikimedia.org/wiki/File:Pop_Mart_Vending_Machine_in_Cerritos,_California.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0</figcaption>
+  </figure>
+
+  <p>Not everyone was charmed. Critics compared blind boxes to <strong>gambling</strong>, because they encourage repeated purchases in the hope of a rare prize, and children are among the buyers. The craze also created a shadow economy of counterfeits, known online as "Lafufus". In the UK alone, border officials seized 259,000 fake toys in 2025, and around 90% of them were counterfeit Labubus, according to <a href="https://www.thetimes.com/static/labubu-pop-mart-google-trends-2/" target="_blank" rel="noopener">The Times</a>.</p>
+</section>
+
+<section id="hangover">
+  <h2><span class="act">Act 3</span>The Hangover</h2>
+  <p>Then the fever broke. Global Google searches for "Labubu" peaked around <strong>July 2025</strong> and then fell steadily. New releases stopped selling out instantly, resale prices dropped, and the stock market noticed.</p>
+
+  <div class="chart-card" id="trends-card">
+    <h3>The hype peaked in July 2025</h3>
+    <p class="chart-sub">Worldwide Google search interest for "Labubu", weekly (100 = peak)</p>
+    <div id="chart3" class="chart" role="img" aria-label="Line chart of worldwide Google search interest for Labubu, peaking in mid-2025 and declining afterwards"></div>
+    <p class="hint">Hover over the line to see weekly values.</p>
+    <p class="chart-credit">Data: <a href="https://trends.google.com/trends/explore?q=Labubu" target="_blank" rel="noopener">Google Trends</a>, accessed December 2026. Chart by the author.</p>
+  </div>
+
+  <div class="chart-card">
+    <h3>From under HK$20 to over HK$320 — and back down</h3>
+    <p class="chart-sub">Pop Mart (9992.HK) share price, monthly close, December 2023 – December 2025</p>
+    <div id="chart4" class="chart" role="img" aria-label="Line chart of Pop Mart share price rising from under 20 Hong Kong dollars in early 2024 to over 320 in July 2025, then falling sharply"></div>
+    <p class="hint">Hover over the line to see monthly closing prices.</p>
+    <p class="chart-credit">Data: <a href="https://finance.yahoo.com/quote/9992.HK/history/" target="_blank" rel="noopener">Yahoo Finance</a>, Pop Mart (9992.HK), monthly close. Chart by the author.</p>
+  </div>
+
+  <p>The share price tells the same story as the search data: a climb from under HK$20 in early 2024 to over HK$320 in July 2025, then a fall of around 40% by November. Investors began to ask the question fans never did: <strong>what happens when everyone already has one?</strong></p>
+</section>
+
+<section id="next">
+  <h2><span class="act">Epilogue</span>What Next</h2>
+  <p>Pop Mart is now trying to turn a viral moment into a lasting business. A Labubu movie is planned with Sony Pictures, and the company is pushing newer characters to reduce its dependence on a single monster. Whether Labubu becomes a lasting icon like Hello Kitty, or a cautionary tale like many toy fads before it, is still an open question.</p>
+  <p>The doll that sold for $170,000 may keep its place in the record books. But the real story of Labubu is not about one expensive toy. It is about how chance, scarcity and social media can turn an unknown character into a global obsession, and how quickly the world can move on.</p>
+</section>
+
+<section id="deeper">
+  <div class="deeper">
+    <h2>Go deeper</h2>
+    <ul>
+      <li><a href="https://www.npr.org/2025/06/18/g-s1-72939/what-is-labubu-pop-mart-explained" target="_blank" rel="noopener">NPR: "'Labubu' is a plush toy that is causing a frenzy. Here's its origin story"</a> <span class="src">— the original news article this report adapts (18 June 2025)</span></li>
+      <li><a href="https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en" target="_blank" rel="noopener">Pop Mart's financial reports on HKEXnews</a> <span class="src">— the revenue and regional data behind Charts 1 and 2</span></li>
+      <li><a href="https://trends.google.com/trends/explore?q=Labubu" target="_blank" rel="noopener">Google Trends: search interest for "Labubu"</a> <span class="src">— the dataset behind Chart 3</span></li>
+      <li><a href="https://finance.yahoo.com/quote/9992.HK/history/" target="_blank" rel="noopener">Yahoo Finance: Pop Mart (9992.HK) price history</a> <span class="src">— the dataset behind Chart 4</span></li>
+      <li><a href="https://www.foxbusiness.com/lifestyle/labubu-dolls-become-2025s-hottest-toy-craze-among-kids-adult-collectors" target="_blank" rel="noopener">Fox Business: collectors on the thrill of the hunt</a> <span class="src">— the collector voices in Act 1</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>This interactive news story was created as an assignment for "Creative and Interactive Media", School of Information and Communication Studies, University College Dublin. Publication date: December 2026.</p>
+  <p>All charts are original, built with ECharts from the datasets credited above. All photographs are used under CC BY 4.0 licences with author credits in the captions.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  if (typeof echarts === 'undefined') {
+    document.querySelectorAll('.chart').forEach(function(el){
+      el.innerHTML = '<p style="padding:20px;color:#6B6660">The interactive chart could not load. Please check your connection and reload.</p>';
+    });
+    return;
+  }
+  var ACCENT = '#D6284C', INK = '#211D1D', MUTED = '#6B6660';
+  var base = {
+    textStyle:{fontFamily:"'Source Sans 3',sans-serif",color:INK},
+    grid:{left:8,right:20,top:30,bottom:8,containLabel:true},
+    tooltip:{trigger:'axis',backgroundColor:'#fff',borderColor:'#E7E3DE',
+             textStyle:{color:INK,fontSize:14}}
+  };
+  function mk(id){ return echarts.init(document.getElementById(id)); }
+  var charts = [];
+  function reg(c){ charts.push(c); return c; }
+
+  // Chart 1 — revenue
+  reg(mk('chart1')).setOption(Object.assign({}, base, {
+    xAxis:{type:'category',data:['2022','2023','2024','2025'],axisLine:{lineStyle:{color:MUTED}}},
+    yAxis:{type:'value',name:'bn yuan',nameTextStyle:{color:MUTED},
+           splitLine:{lineStyle:{color:'#EFEBE5'}}},
+    series:[{type:'bar',barWidth:'52%',
+      data:[4.62,6.30,13.04,{value:37.10,itemStyle:{color:ACCENT}}],
+      itemStyle:{color:'#F0B3C2',borderRadius:[5,5,0,0]},
+      label:{show:true,position:'top',fontWeight:700,color:INK},
+      tooltip:{valueFormatter:function(v){return v+' bn yuan';}}
+    }]
+  }));
+
+  // Chart 2 — regional
+  reg(mk('chart2')).setOption(Object.assign({}, base, {
+    grid:{left:8,right:60,top:20,bottom:8,containLabel:true},
+    xAxis:{type:'value',name:'bn yuan',nameTextStyle:{color:MUTED},
+           splitLine:{lineStyle:{color:'#EFEBE5'}}},
+    yAxis:{type:'category',inverse:true,
+      data:['China','Asia-Pacific (excl. China)','The Americas','Europe & others'],
+      axisLine:{lineStyle:{color:MUTED}},axisLabel:{fontSize:13}},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},
+      formatter:function(ps){
+        var g = {'China':'n/a (Q1: +95–100%)','Asia-Pacific (excl. China)':'+258%','The Americas':'+1,142%','Europe & others':'+729%'};
+        var p = ps[0];
+        return '<b>'+p.name+'</b><br>Revenue H1 2025: '+p.value+' bn yuan<br>Year-on-year growth: '+g[p.name];
+      }},
+    series:[{type:'bar',barWidth:'55%',
+      data:[8.28,2.85,{value:2.26,itemStyle:{color:ACCENT}},0.48],
+      itemStyle:{color:'#F0B3C2',borderRadius:[0,5,5,0]},
+      label:{show:true,position:'right',fontWeight:700,color:INK,
+             formatter:function(p){return p.value;}}
+    }]
+  }));
+
+  // Chart 3 — Google Trends (data injected below)
+  var TRENDS = {weeks:["2023-12-31", "2024-01-07", "2024-01-14", "2024-01-21", "2024-01-28", "2024-02-04", "2024-02-11", "2024-02-18", "2024-02-25", "2024-03-03", "2024-03-10", "2024-03-17", "2024-03-24", "2024-03-31", "2024-04-07", "2024-04-14", "2024-04-21", "2024-04-28", "2024-05-05", "2024-05-12", "2024-05-19", "2024-05-26", "2024-06-02", "2024-06-09", "2024-06-16", "2024-06-23", "2024-06-30", "2024-07-07", "2024-07-14", "2024-07-21", "2024-07-28", "2024-08-04", "2024-08-11", "2024-08-18", "2024-08-25", "2024-09-01", "2024-09-08", "2024-09-15", "2024-09-22", "2024-09-29", "2024-10-06", "2024-10-13", "2024-10-20", "2024-10-27", "2024-11-03", "2024-11-10", "2024-11-17", "2024-11-24", "2024-12-01", "2024-12-08", "2024-12-15", "2024-12-22", "2024-12-29", "2025-01-05", "2025-01-12", "2025-01-19", "2025-01-26", "2025-02-02", "2025-02-09", "2025-02-16", "2025-02-23", "2025-03-02", "2025-03-09", "2025-03-16", "2025-03-23", "2025-03-30", "2025-04-06", "2025-04-13", "2025-04-20", "2025-04-27", "2025-05-04", "2025-05-11", "2025-05-18", "2025-05-25", "2025-06-01", "2025-06-08", "2025-06-15", "2025-06-22", "2025-06-29", "2025-07-06", "2025-07-13", "2025-07-20", "2025-07-27", "2025-08-03", "2025-08-10", "2025-08-17", "2025-08-24", "2025-08-31", "2025-09-07", "2025-09-14", "2025-09-21", "2025-09-28", "2025-10-05", "2025-10-12", "2025-10-19", "2025-10-26", "2025-11-02", "2025-11-09", "2025-11-16", "2025-11-23", "2025-11-30"],values:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 4, 4, 4, 5, 8, 8, 9, 12, 14, 15, 13, 11, 11, 9, 8, 8, 8, 10, 12, 12, 12, 10, 10, 11, 11, 11, 11, 12, 13, 13, 14, 15, 16, 15, 15, 22, 27, 29, 34, 42, 50, 65, 75, 91, 97, 92, 94, 100, 93, 88, 80, 76, 72, 65, 59, 50, 43, 39, 36, 31, 29, 29, 26, 22, 22, 22, 22, 21]};
+  if (TRENDS) {
+    reg(mk('chart3')).setOption(Object.assign({}, base, {
+      xAxis:{type:'category',data:TRENDS.weeks,axisLabel:{formatter:function(v){return v.slice(2,7);}},axisLine:{lineStyle:{color:MUTED}}},
+      yAxis:{type:'value',max:100,name:'interest',nameTextStyle:{color:MUTED},splitLine:{lineStyle:{color:'#EFEBE5'}}},
+      series:[{type:'line',data:TRENDS.values,showSymbol:false,smooth:true,
+        lineStyle:{color:ACCENT,width:3},itemStyle:{color:ACCENT},
+        areaStyle:{color:'rgba(214,40,76,0.08)'},
+        markPoint:{data:[{type:'max',name:'Peak'}],itemStyle:{color:ACCENT},label:{fontWeight:700}}
+      }]
+    }));
+  }
+
+  // Chart 4 — share price
+  var months = ['2023-12','2024-01','2024-02','2024-03','2024-04','2024-05','2024-06','2024-07','2024-08','2024-09','2024-10','2024-11','2024-12','2025-01','2025-02','2025-03','2025-04','2025-05','2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12'];
+  var prices = [17.52,19.58,28.75,33.90,37.10,38.25,41.45,45.85,53.25,70.50,89.85,90.00,93.90,104.20,156.50,193.80,220.40,266.60,246.00,322.40,266.80,221.60,224.80,189.30,223.60];
+  reg(mk('chart4')).setOption(Object.assign({}, base, {
+    xAxis:{type:'category',data:months,axisLabel:{formatter:function(v){return v.slice(2);}},axisLine:{lineStyle:{color:MUTED}}},
+    yAxis:{type:'value',name:'HKD',nameTextStyle:{color:MUTED},splitLine:{lineStyle:{color:'#EFEBE5'}}},
+    series:[{type:'line',data:prices,showSymbol:false,smooth:true,
+      lineStyle:{color:INK,width:3},itemStyle:{color:INK},
+      areaStyle:{color:'rgba(33,29,29,0.05)'},
+      markPoint:{data:[{coord:['2025-07',322.40],value:'Peak\n322.4',symbolSize:62,itemStyle:{color:ACCENT},label:{color:'#fff',fontSize:11,fontWeight:700}}]}
+    }]
+  }));
+
+  window.addEventListener('resize', function(){ charts.forEach(function(c){ c.resize(); }); });
+})();
+</script>
+
+<script>
+(function(){
+  // scroll progress
+  var bar = document.getElementById('progress');
+  function upd(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', upd, {passive:true});
+  upd();
+
+  // blind box simulator
+  var COLORS = ['#9CC5A1','#F2B8C6','#A8C3E8','#F5D491','#C9B8E3','#EFB28F'];
+  var SECRET = '#3A3636';
+  var opened = 0, spent = 0, secrets = 0;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.bbox'));
+  var msg = document.getElementById('sim-msg');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function monster(color, secret){
+    var crown = secret ? '<circle cx="42" cy="18" r="4" fill="#E8B93F"/><rect x="36" y="20" width="12" height="5" rx="2" fill="#E8B93F"/>' : '';
+    return '<svg viewBox="0 0 84 104" aria-hidden="true">' +
+      '<ellipse cx="30" cy="16" rx="7" ry="14" fill="' + color + '"/>' +
+      '<ellipse cx="54" cy="16" rx="7" ry="14" fill="' + color + '"/>' + crown +
+      '<rect x="16" y="22" width="52" height="60" rx="24" fill="' + color + '"/>' +
+      '<circle cx="33" cy="46" r="4.5" fill="#211D1D"/><circle cx="51" cy="46" r="4.5" fill="#211D1D"/>' +
+      '<path d="M28 60 L32 66 L36 60 L40 66 L44 60 L48 66 L52 60 L56 66" stroke="#211D1D" stroke-width="2.2" fill="none" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+
+  function openBox(btn){
+    opened++; spent += 25;
+    var secret = Math.random() < (1/72);
+    if (secret) secrets++;
+    var color = secret ? SECRET : COLORS[Math.floor(Math.random()*COLORS.length)];
+    btn.innerHTML = monster(color, secret);
+    btn.disabled = true;
+    btn.setAttribute('aria-label', secret ? 'You found the secret figure!' : 'A common figure');
+    if (!reduced) { btn.style.transform = 'scale(1.06)'; setTimeout(function(){ btn.style.transform=''; }, 180); }
+
+    document.getElementById('stat-opened').textContent = opened;
+    document.getElementById('stat-spent').textContent = '$' + spent;
+    document.getElementById('stat-secrets').textContent = secrets;
+
+    if (secret) {
+      msg.textContent = 'You found the secret figure in ' + opened + (opened === 1 ? ' box' : ' boxes') + '! Only 1 in 72 players is this lucky.';
+    } else if (opened >= 10) {
+      msg.textContent = opened + ' boxes, $' + spent + ' spent, still no secret. Now you feel how the machine works.';
+    } else if (opened >= 5) {
+      msg.textContent = 'No secret yet. The odds say you might need 72 boxes — that would be $1,800.';
+    } else {
+      msg.textContent = 'A common figure. The secret one hides somewhere in the other 71 boxes. Open another?';
+    }
+    if (boxes.every(function(b){ return b.disabled; })) resetBoxes(false);
+  }
+  function resetBoxes(full){
+    boxes.forEach(function(b, i){
+      b.disabled = false;
+      b.setAttribute('aria-label', 'Open blind box ' + (i+1));
+      b.innerHTML = '<svg viewBox="0 0 84 104" aria-hidden="true"><rect x="6" y="6" width="72" height="92" rx="8" fill="#fff" stroke="#D6284C" stroke-width="2.5"/><text x="42" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#D6284C" font-family="Georgia,serif">?</text><text x="42" y="66" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">THE MONSTERS</text><text x="42" y="80" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">BLIND BOX</text></svg>';
+    });
+    if (full) {
+      opened = 0; spent = 0; secrets = 0;
+      document.getElementById('stat-opened').textContent = '0';
+      document.getElementById('stat-spent').textContent = '$0';
+      document.getElementById('stat-secrets').textContent = '0';
+      msg.textContent = '';
+    }
+  }
+  boxes.forEach(function(b){ b.addEventListener('click', function(){ openBox(b); }); });
+  document.getElementById('sim-reset').addEventListener('click', function(){ resetBoxes(true); });
+})();
+</script>
+</body>
+</html>
