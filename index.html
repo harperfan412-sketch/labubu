@@ -110,6 +110,16 @@
       color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s}
   .sim-reset:hover,.sim-reset:focus-visible{color:var(--accent);border-color:var(--accent)}
   .sim-credit{font-size:12px;color:var(--muted);margin-top:14px}
+  /* big number hero */
+  .bignum{font-family:'Fraunces',serif;font-weight:900;color:var(--accent);
+      font-size:clamp(44px,8vw,76px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 2px}
+  .bignum-sub{font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin-bottom:26px}
+  .jump{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);
+      text-decoration:none;border:1.5px solid var(--accent);border-radius:999px;
+      padding:7px 16px;margin-bottom:24px;transition:background .15s}
+  .jump:hover,.jump:focus-visible{background:var(--accent-soft)}
+  .takeaway{font-size:15px;font-weight:600;margin:12px 4px 0;max-width:none}
+  .hook{font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:var(--accent)}
   @media (max-width:600px){
     body{font-size:16px}
     .standfirst{font-size:18px}
@@ -140,9 +150,12 @@
 
 <header class="hero">
   <span class="kicker">Interactive Data Report</span>
+  <p class="bignum">37.1 billion yuan</p>
+  <p class="bignum-sub">in one year.</p>
   <h1>The Little Monster That Ate the World: Labubu and the Business of Blind Boxes</h1>
   <p class="standfirst">How a toothy plush toy from China became a global obsession, made its creator richer than Barbie's parent company, and then showed how fast internet hype can fade.</p>
   <p class="byline">An interactive data journalism report · December 2026</p>
+  <p><a class="jump" href="#simulator">▶ Try the blind box game first</a></p>
   <figure>
     <img src="beijing_popup.png" alt="A crowded Labubu Market pop-up store inside a Beijing shopping mall, June 2025">
     <figcaption>A "Labubu Market" pop-up store draws crowds at a Beijing shopping mall, June 2025. Image: China News Service (中国新闻社), <a href="https://commons.wikimedia.org/wiki/File:Labubu_pop-up_store_at_Beijing-20250617.png" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0</figcaption>
@@ -165,6 +178,7 @@
     <h3>Pop Mart's revenue went almost vertical</h3>
     <p class="chart-sub">Annual revenue, billion yuan, 2022–2025</p>
     <div id="chart1" class="chart" role="img" aria-label="Column chart of Pop Mart annual revenue rising from 4.62 billion yuan in 2022 to 37.1 billion yuan in 2025"></div>
+    <p class="takeaway">That 185% jump in a single year helped make Pop Mart worth more than Mattel, the maker of Barbie.</p>
     <p class="hint">Hover over the columns to see the figures.</p>
     <p class="chart-credit">Data: Pop Mart annual reports 2022–2025 (HKEX: 9992). Chart by the author, built with ECharts.</p>
   </div>
@@ -176,12 +190,8 @@
     <figcaption>A Pop Mart store in New York City. Image: Thelabubucollector, <a href="https://commons.wikimedia.org/wiki/File:Labubu_Pop_Mart_store_in_New_York_City.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0</figcaption>
   </figure>
 
-  <blockquote>
-    <p>"People use them as fashion accessories, as collectibles, and they trade them with their friends. They use it as a way to bond to their community and find connection in the thrill of not knowing what everyone is going to get."</p>
-    <cite>— Samantha Connell, The Toy Insider, <a href="https://www.foxbusiness.com/lifestyle/labubu-dolls-become-2025s-hottest-toy-craze-among-kids-adult-collectors" target="_blank" rel="noopener">interviewed by Fox Business</a>, August 2025</cite>
-  </blockquote>
-
   <p>For fans, the appeal is emotional as much as financial. Unboxing videos turned this private thrill into public entertainment, with some collectors dedicating entire social media channels to the hunt.</p>
+  <p class="hook">But behind the queues and unboxing videos, a very deliberate machine was at work.</p>
 </section>
 
 <section id="machine">
@@ -192,6 +202,7 @@
     <h3>The Americas grew by over 1,100% in one year</h3>
     <p class="chart-sub">Revenue by region, first half of 2025 (billion yuan), with year-on-year growth</p>
     <div id="chart2" class="chart" role="img" aria-label="Bar chart of Pop Mart revenue by region in the first half of 2025, showing 8.28 billion yuan in China, 2.85 in Asia-Pacific, 2.26 in the Americas and 0.48 in Europe"></div>
+    <p class="takeaway">The Americas grew fastest of all, but China still brought in more than half of the revenue.</p>
     <p class="hint">Hover over the bars to see each region's growth rate.</p>
     <p class="chart-credit">Data: Pop Mart 2025 interim report (HKEX: 9992), reported by the Financial Times. Chart by the author.</p>
   </div>
@@ -199,7 +210,7 @@
 
   <div class="sim" id="simulator">
     <h3>Try it yourself: open a blind box</h3>
-    <p class="sim-sub">Each box costs $25. One design in 72 is the rare "secret" figure. Pick a box and see how luck treats you.</p>
+    <p class="sim-sub">Each box costs $25. The designs below are from the real "Exciting Macaron" series, and one design in 72 is the rare "secret" figure. Pick a box and see how luck treats you.</p>
     <div class="boxes" role="group" aria-label="Three blind boxes to choose from">
       <button class="bbox" type="button" aria-label="Open blind box 1"><svg viewBox="0 0 84 104" aria-hidden="true"><rect x="6" y="6" width="72" height="92" rx="8" fill="#fff" stroke="#D6284C" stroke-width="2.5"/><text x="42" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#D6284C" font-family="Georgia,serif">?</text><text x="42" y="66" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">THE MONSTERS</text><text x="42" y="80" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">BLIND BOX</text></svg></button>
       <button class="bbox" type="button" aria-label="Open blind box 2"><svg viewBox="0 0 84 104" aria-hidden="true"><rect x="6" y="6" width="72" height="92" rx="8" fill="#fff" stroke="#D6284C" stroke-width="2.5"/><text x="42" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#D6284C" font-family="Georgia,serif">?</text><text x="42" y="66" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">THE MONSTERS</text><text x="42" y="80" text-anchor="middle" font-size="8.5" fill="#6B6660" font-family="sans-serif">BLIND BOX</text></svg></button>
@@ -212,8 +223,13 @@
     </div>
     <p class="sim-msg" id="sim-msg" aria-live="polite"></p>
     <button class="sim-reset" id="sim-reset" type="button">Start over</button>
-    <p class="sim-credit">Interactive simulation with the real 1-in-72 secret odds. Illustrations by the author.</p>
+    <p class="sim-credit">Interactive simulation with the real 1-in-72 secret odds. Design names from Pop Mart's "Exciting Macaron" series; illustrations by the author.</p>
   </div>
+
+  <blockquote>
+    <p>"People use them as fashion accessories, as collectibles, and they trade them with their friends. They use it as a way to bond to their community and find connection in the thrill of not knowing what everyone is going to get."</p>
+    <cite>— Samantha Connell, The Toy Insider, <a href="https://www.foxbusiness.com/lifestyle/labubu-dolls-become-2025s-hottest-toy-craze-among-kids-adult-collectors" target="_blank" rel="noopener">interviewed by Fox Business</a>, August 2025</cite>
+  </blockquote>
 
   <figure>
     <img src="vending_cerritos.jpg" alt="A yellow Pop Mart Robo Shop vending machine in Cerritos, California">
@@ -221,16 +237,18 @@
   </figure>
 
   <p>Not everyone was charmed. Critics compared blind boxes to <strong>gambling</strong>, because they encourage repeated purchases in the hope of a rare prize, and children are among the buyers. The craze also created a shadow economy of counterfeits, known online as "Lafufus". In the UK alone, border officials seized 259,000 fake toys in 2025, and around 90% of them were counterfeit Labubus, according to <a href="https://www.thetimes.com/static/labubu-pop-mart-google-trends-2/" target="_blank" rel="noopener">The Times</a>.</p>
+  <p class="hook">But no craze lasts forever.</p>
 </section>
 
 <section id="hangover">
   <h2><span class="act">Act 3</span>The Hangover</h2>
-  <p>Then the fever broke. Global Google searches for "Labubu" peaked around <strong>July 2025</strong> and then fell steadily. New releases stopped selling out instantly, resale prices dropped, and the stock market noticed.</p>
+  <p>By late summer 2025, the fever had already broken. Global Google searches for "Labubu" peaked around <strong>July 2025</strong> and then fell steadily. New releases stopped selling out instantly, resale prices dropped, and the stock market noticed.</p>
 
   <div class="chart-card" id="trends-card">
     <h3>The hype peaked in July 2025</h3>
     <p class="chart-sub">Worldwide Google search interest for "Labubu", weekly (100 = peak)</p>
     <div id="chart3" class="chart" role="img" aria-label="Line chart of worldwide Google search interest for Labubu, peaking in mid-2025 and declining afterwards"></div>
+    <p class="takeaway">By December, search interest had fallen back to about a fifth of its July peak.</p>
     <p class="hint">Hover over the line to see weekly values.</p>
     <p class="chart-credit">Data: <a href="https://trends.google.com/trends/explore?q=Labubu" target="_blank" rel="noopener">Google Trends</a>, accessed December 2026. Chart by the author.</p>
   </div>
@@ -239,6 +257,7 @@
     <h3>From under HK$20 to over HK$320 — and back down</h3>
     <p class="chart-sub">Pop Mart (9992.HK) share price, monthly close, December 2023 – December 2025</p>
     <div id="chart4" class="chart" role="img" aria-label="Line chart of Pop Mart share price rising from under 20 Hong Kong dollars in early 2024 to over 320 in July 2025, then falling sharply"></div>
+    <p class="takeaway">From under HK$20 to over HK$320 in eighteen months — then a fall of around 40% in four months.</p>
     <p class="hint">Hover over the line to see monthly closing prices.</p>
     <p class="chart-credit">Data: <a href="https://finance.yahoo.com/quote/9992.HK/history/" target="_blank" rel="noopener">Yahoo Finance</a>, Pop Mart (9992.HK), monthly close. Chart by the author.</p>
   </div>
@@ -250,6 +269,7 @@
   <h2><span class="act">Epilogue</span>What Next</h2>
   <p>Pop Mart is now trying to turn a viral moment into a lasting business. A Labubu movie is planned with Sony Pictures, and the company is pushing newer characters to reduce its dependence on a single monster. Whether Labubu becomes a lasting icon like Hello Kitty, or a cautionary tale like many toy fads before it, is still an open question.</p>
   <p>The doll that sold for $170,000 may keep its place in the record books. But the real story of Labubu is not about one expensive toy. It is about how chance, scarcity and social media can turn an unknown character into a global obsession, and how quickly the world can move on.</p>
+  <p class="hook">The question is not whether Labubu will fade. It is which toy will be next.</p>
 </section>
 
 <section id="deeper">
@@ -372,8 +392,15 @@
   upd();
 
   // blind box simulator
-  var COLORS = ['#9CC5A1','#F2B8C6','#A8C3E8','#F5D491','#C9B8E3','#EFB28F'];
-  var SECRET = '#3A3636';
+  var DESIGNS = [
+    {name:'Soy Milk', color:'#EDE4D3'},
+    {name:'Lychee Berry', color:'#F2B8C6'},
+    {name:'Green Grape', color:'#9CC5A1'},
+    {name:'Sea Salt Coconut', color:'#A8C3E8'},
+    {name:'Toffee', color:'#D9A066'},
+    {name:'Sesame Bean', color:'#C9B8E3'}
+  ];
+  var SECRET = {name:'Chestnut Cocoa', color:'#3A3636'};
   var opened = 0, spent = 0, secrets = 0;
   var boxes = Array.prototype.slice.call(document.querySelectorAll('.bbox'));
   var msg = document.getElementById('sim-msg');
@@ -394,10 +421,10 @@
     opened++; spent += 25;
     var secret = Math.random() < (1/72);
     if (secret) secrets++;
-    var color = secret ? SECRET : COLORS[Math.floor(Math.random()*COLORS.length)];
-    btn.innerHTML = monster(color, secret);
+    var d = secret ? SECRET : DESIGNS[Math.floor(Math.random()*DESIGNS.length)];
+    btn.innerHTML = monster(d.color, secret);
     btn.disabled = true;
-    btn.setAttribute('aria-label', secret ? 'You found the secret figure!' : 'A common figure');
+    btn.setAttribute('aria-label', secret ? 'You found the secret figure!' : 'You got ' + d.name);
     if (!reduced) { btn.style.transform = 'scale(1.06)'; setTimeout(function(){ btn.style.transform=''; }, 180); }
 
     document.getElementById('stat-opened').textContent = opened;
@@ -405,13 +432,13 @@
     document.getElementById('stat-secrets').textContent = secrets;
 
     if (secret) {
-      msg.textContent = 'You found the secret figure in ' + opened + (opened === 1 ? ' box' : ' boxes') + '! Only 1 in 72 players is this lucky.';
+      msg.textContent = d.name + ' — the secret figure! You found it in ' + opened + (opened === 1 ? ' box' : ' boxes') + '. On resale markets, secret figures can sell for 10–20 times the box price.';
     } else if (opened >= 10) {
-      msg.textContent = opened + ' boxes, $' + spent + ' spent, still no secret. Now you feel how the machine works.';
+      msg.textContent = d.name + '. ' + opened + ' boxes, $' + spent + ' spent, still no secret. Now you feel how the machine works.';
     } else if (opened >= 5) {
-      msg.textContent = 'No secret yet. The odds say you might need 72 boxes — that would be $1,800.';
+      msg.textContent = d.name + '. No secret yet. The odds say you might need 72 boxes — that would be $1,800.';
     } else {
-      msg.textContent = 'A common figure. The secret one hides somewhere in the other 71 boxes. Open another?';
+      msg.textContent = d.name + '. This is the design most people get. Most collectors keep buying to find the rare one.';
     }
     if (boxes.every(function(b){ return b.disabled; })) resetBoxes(false);
   }
