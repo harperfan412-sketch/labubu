@@ -211,7 +211,7 @@
     <div id="chart1" class="chart" role="img" aria-label="Column chart of Pop Mart annual revenue rising from 4.62 billion yuan in 2022 to 37.1 billion yuan in 2025"></div>
     <p class="takeaway">That 185% jump in a single year helped make Pop Mart worth more than Mattel, the maker of Barbie.</p>
     <p class="hint">Tap or hover over the columns to see the figures.</p>
-    <p class="chart-credit">Data: Pop Mart annual reports 2022–2025 (HKEX: 9992). Chart by the author, built with ECharts.</p>
+    <p class="chart-credit">Data: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0421/2026042100394.pdf" target="_blank" rel="noopener">Pop Mart annual reports 2022–2025</a> (HKEX: 9992). Chart by the author, built with ECharts.</p>
   </div>
 
   <p>In 2023, Pop Mart's annual revenue was 6.3 billion yuan. In 2024 it more than doubled to 13 billion. In 2025 it reached <strong>37.1 billion yuan (about €4.4 billion)</strong>, a jump of 185% in a single year. Net profit climbed 309% to 12.8 billion yuan (roughly €1.5 billion). At the peak of the hype, the company was worth more than Mattel, the maker of Barbie, and Sanrio, the owner of Hello Kitty, <a href="https://sherwood.news/business/pop-mart-worth-more-barbie-hello-kitty-transformers-hasbro-mattel/" target="_blank" rel="noopener">reported Sherwood News</a>. A single product family, "The Monsters", generated over a third of this revenue.</p>
@@ -229,8 +229,8 @@
     <p class="chart-sub">Revenue by region, first half of 2025 (billion yuan), with year-on-year growth</p>
     <div id="chart2" class="chart" role="img" aria-label="Bar chart of Pop Mart revenue by region in the first half of 2025, showing 8.28 billion yuan in China, 2.85 in Asia-Pacific, 2.26 in the Americas and 0.48 in Europe"></div>
     <p class="takeaway">The Americas grew fastest of all, but China still brought in more than half of the revenue.</p>
-    <p class="hint">Tap or hover over the bars to see each region's growth rate.</p>
-    <p class="chart-credit">*excluding China. Data: Pop Mart 2025 interim report (HKEX: 9992), reported by the Financial Times. Chart by the author.</p>
+    <p class="hint">Growth rates are shown beside the bars; tap or hover for details.</p>
+    <p class="chart-credit">*excluding China. Data: <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0925/2025092500443.pdf" target="_blank" rel="noopener">Pop Mart 2025 interim report</a> (HKEX: 9992), reported by the Financial Times. Chart by the author.</p>
   </div>
 
 
@@ -291,11 +291,11 @@
 
   <div class="chart-card" id="trends-card">
     <h3>The hype peaked in July 2025</h3>
-    <p class="chart-sub">Worldwide Google search interest for "Labubu", weekly (100 = peak)</p>
+    <p class="chart-sub">Worldwide Google search interest for "Labubu", weekly, January 2024 – November 2025 (100 = peak)</p>
     <div id="chart3" class="chart" role="img" aria-label="Line chart of worldwide Google search interest for Labubu, peaking in mid-2025 and declining afterwards"></div>
-    <p class="takeaway">By December, search interest had fallen back to about a fifth of its July peak.</p>
+    <p class="takeaway">By late November, search interest had fallen back to about a fifth of its July peak.</p>
     <p class="hint">Tap or hover over the line to see weekly values.</p>
-    <p class="chart-credit">Data: <a href="https://trends.google.com/trends/explore?q=Labubu" target="_blank" rel="noopener">Google Trends</a>, accessed December 2026. Chart by the author.</p>
+    <p class="chart-credit">Data: <a href="https://trends.google.com/trends/explore?q=Labubu" target="_blank" rel="noopener">Google Trends</a>. Historical series through 30 November 2025; accessed December 2026. Chart by the author.</p>
   </div>
 
   <div class="chart-card">
@@ -392,7 +392,7 @@
 
   // Chart 2 — regional
   reg(mk('chart2')).setOption(Object.assign({}, base, {
-    grid:{left:8,right:60,top:20,bottom:8,containLabel:true},
+    grid:{left:8,right:120,top:20,bottom:8,containLabel:true},
     xAxis:{type:'value',name:'bn yuan',nameTextStyle:{color:MUTED},
            splitLine:{lineStyle:{color:'#EFEBE5'}}},
     yAxis:{type:'category',inverse:true,
@@ -407,8 +407,8 @@
     series:[{type:'bar',barWidth:'55%',
       data:[8.28,2.85,{value:2.26,itemStyle:{color:ACCENT}},0.48],
       itemStyle:{color:'#F0B3C2',borderRadius:[0,5,5,0]},
-      label:{show:true,position:'right',fontWeight:700,color:INK,
-             formatter:function(p){return p.value;}}
+      label:{show:true,position:'right',fontWeight:700,fontSize:12,color:INK,
+             formatter:function(p){var g={'China':'','Asia-Pacific*':'+258%','The Americas':'+1,142%','Europe & others':'+729%'};return p.value+(g[p.name]?' ('+g[p.name]+')':'');}}
     }]
   }));
 
